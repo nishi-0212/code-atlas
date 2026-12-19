@@ -1,0 +1,56 @@
+:root{color-scheme:light;
+--bg:#fff;--raised:#fff;--soft:#f3f3f1;--line:#dcdee2;--edge:#8b8f96;--ink:#111214;--dim:#595d65;--bar:#111214;--act:#111214;--actInk:#fff;--focus:#257de0;
+--bad:#c8261b;--badSoft:#ffe9e6;--goodInk:#00700f;
+--job-screens:#257de0;--job-requests:#f47230;--job-rules:#00b894;--job-data:#f2a600;--job-helpers:#ee7fac;--job-checks:#008a17;--job-setup:#6a4ce2;--job-other:#8b8f96;
+--h0:#e4e5e7;--h1:#ffd8ce;--h2:#ff9d86;--h3:#dd4a30;--h4:#86190b;--hi1:#111214;--hi2:#111214;--hi3:#111214;--hi4:#fff;
+--tint:15%;--shadow:0 1px 2px #1112141a,0 6px 20px #11121414}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#17181a;--raised:#212327;--soft:#1f2124;--line:#363940;--edge:#7a7f88;--ink:#f3f3f1;--dim:#adb1b9;--bar:#0b0c0d;--act:#f3f3f1;--actInk:#111214;--focus:#6cb0f7;
+--bad:#ff8172;--badSoft:#43211d;--goodInk:#5fd06d;
+--job-screens:#338ced;--job-requests:#e76624;--job-rules:#00a888;--job-data:#d28e05;--job-helpers:#e24d8b;--job-checks:#0aac23;--job-setup:#9887ef;--job-other:#8b8f96;
+--h0:#33363c;--h1:#4f2a23;--h2:#92402f;--h3:#e2644b;--h4:#ffc2b3;--hi1:#fff;--hi2:#fff;--hi3:#111214;--hi4:#111214;
+--tint:24%;--shadow:0 1px 2px #0006,0 8px 24px #0006}
+.j-screens{--j:var(--job-screens);--ji:#111214}.j-requests{--j:var(--job-requests);--ji:#111214}.j-rules{--j:var(--job-rules);--ji:#111214}.j-data{--j:var(--job-data);--ji:#111214}
+.j-helpers{--j:var(--job-helpers);--ji:#111214}.j-checks{--j:var(--job-checks);--ji:#fff}.j-setup{--j:var(--job-setup);--ji:#fff}.j-other{--j:var(--job-other);--ji:#111214}
+[data-theme=dark] :is(.j-checks,.j-setup){--ji:#111214}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk Variable","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{line-height:1.1;font-weight:700;letter-spacing:-.015em;overflow-wrap:anywhere;text-wrap:balance}
+code,pre,.mono{font-family:"JetBrains Mono Variable",Consolas,monospace}code{font-size:.88em;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.dim{color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border:2px solid var(--ink);border-radius:6px;background:transparent;font-weight:650;transition:background .15s,color .15s,transform .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}.btn:active{transform:translateY(1px)}
+.btn.main{background:var(--act);border-color:var(--act);color:var(--actInk)}.btn.main:hover{background:var(--job-screens);border-color:var(--job-screens);color:#111214}
+.btn.small{min-height:40px;padding:0 14px;border-width:1.5px;font-size:15px}
+.link{border:0;background:none;padding:3px 0;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px;overflow-wrap:anywhere}.link:hover{text-decoration-thickness:2px;text-decoration-color:currentColor}
+.iconbtn{display:inline-grid;place-items:center;width:40px;height:40px;border:0;border-radius:6px;background:none;color:var(--dim)}.iconbtn:hover{background:var(--soft);color:var(--ink)}
+.dot{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%;background:var(--j)}
+.jobtag{display:inline-flex;align-items:center;gap:7px}
+.jobicon{display:inline-grid;place-items:center;flex:none;color:var(--ji)}
+.logo{width:40px;height:25px;flex:none}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:750;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.signbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;height:64px;padding:0 max(20px,2.5vw);background:var(--bar);color:#fff}
+.signbar .brand{margin-right:auto}
+.signbar nav{display:flex;gap:2px}.signbar nav button,.barbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:none;color:#fff;font-weight:600;white-space:nowrap}
+.signbar nav button:hover,.barbtn:hover{background:#ffffff24}
+.barbtn.solid{background:#fff;color:#111214;transition:opacity .2s}.barbtn.solid:hover{background:#dcdee2}.barbtn.gone{opacity:0;pointer-events:none}
+.signbar :focus-visible{outline-color:#fff;outline-offset:-3px}
+.term{position:relative;border-bottom:2px dotted var(--edge);cursor:help}
+.term>[role=tooltip]{position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(300px,70vw);padding:10px 14px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:450;line-height:1.45;letter-spacing:0;opacity:0;visibility:hidden;transition:opacity .15s}
+.term:is(:hover,:focus)>[role=tooltip]{opacity:1;visibility:visible}
+.busy,.crash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.busy .file{font-size:14px;max-width:80vw;overflow-wrap:anywhere;min-height:3em}
+.busyline{width:min(560px,86vw);height:14px;border-radius:7px;background:var(--soft);overflow:hidden;margin-bottom:18px}
+.busyline i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--job-screens) 0 20%,var(--job-requests) 0 40%,var(--job-rules) 0 60%,var(--job-data) 0 80%,var(--job-helpers) 0);background-size:min(560px,86vw) 100%;transition:width .2s}
+.busyline .unknown{width:100%;animation:slide 1.6s linear infinite}@keyframes slide{to{background-position:min(560px,86vw) 0}}
+.dropzone{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--job-data);color:#111214;pointer-events:none}
+.dropzone p{font-size:clamp(36px,7vw,90px);font-weight:750;letter-spacing:-.03em}
+@media(max-width:860px){.signbar nav{display:none}}
+@media(max-width:820px){.term>[role=tooltip]{position:fixed;left:16px;right:16px;top:auto;bottom:88px;width:auto}}
+@media(max-width:560px){.barbtn.gone{display:none}.barbtn .wide{display:none}.signbar{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
